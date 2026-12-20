@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betaflight // Sign In</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", monospace, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      background-color: #141414;
+      color: #e6e6e6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Faint yellow ambient glow */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(255, 187, 0, 0.14) 0%, rgba(255, 187, 0, 0.04) 45%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .doodle {
+      position: fixed;
+      color: #ffbb00;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .doodle-star-1 {
+      top: 7%;
+      left: 8%;
+      width: 44px;
+      height: 44px;
+      opacity: 0.22;
+    }
+
+    .doodle-star-2 {
+      top: 15%;
+      right: 10%;
+      width: 28px;
+      height: 28px;
+      opacity: 0.18;
+    }
+
+    .doodle-star-3 {
+      bottom: 12%;
+      left: 12%;
+      width: 26px;
+      height: 26px;
+      opacity: 0.16;
+    }
+
+    .doodle-star-4 {
+      bottom: 9%;
+      right: 9%;
+      width: 48px;
+      height: 48px;
+      opacity: 0.2;
+    }
+
+    .doodle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1.5px dashed rgba(255, 187, 0, 0.55);
+      border-radius: 9999px;
+      color: #ffbb00;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .doodle-badge svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .signin-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background-color: rgba(28, 28, 30, 0.92);
+      border: 1px solid rgba(255, 187, 0, 0.35);
+      border-radius: 10px;
+      padding: 36px 32px;
+      box-shadow:
+        0 0 25px rgba(255, 187, 0, 0.12),
+        0 15px 35px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      color: #ffbb00;
+      text-shadow: 0 0 12px rgba(255, 187, 0, 0.45);
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8c8c8c;
+      text-align: center;
+    }
+
+    .google-bar {
+      width: 100%;
+      height: 46px;
+      padding: 0 18px;
+      background-color: #1f1f22;
+      border: 1px solid #3a3a3e;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .google-bar:hover {
+      border-color: #ffbb00;
+      box-shadow: 0 0 10px rgba(255, 187, 0, 0.25);
+    }
+
+    .google-bar svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: #777777;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #3a3a3e;
+    }
+
+    form {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #cccccc;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      background-color: #1f1f22;
+      border: 1px solid #3a3a3e;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #ffbb00;
+      box-shadow: 0 0 10px rgba(255, 187, 0, 0.25);
+    }
+
+    input::placeholder {
+      color: #777777;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 44px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ffbb00;
+      color: #141414;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 187, 0, 0.25);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #ffcc33;
+      box-shadow: 0 0 20px rgba(255, 187, 0, 0.45);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <svg class="doodle doodle-star-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+  <svg class="doodle doodle-star-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+  </svg>
+
+  <div class="signin-card">
+    <div class="doodle-badge" aria-label="Betaflight">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.5C12 8.2 15.8 12 22.5 12C15.8 12 12 15.8 12 22.5C12 15.8 8.2 12 1.5 12C8.2 12 12 8.2 12 1.5Z" />
+      </svg>
+      <span>BETAFLIGHT FPV</span>
+    </div>
+
+    <h1>Betaflight</h1>
+    <p class="subtitle">FPV Pilot Interface</p>
+
+    <a href="/google-signin" class="google-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.23 7.24 24 12 24z" />
+        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.39s.37 2.94 1.01 4.21l4.02-3.14v2.58z" />
+        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.77 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21z" />
+      </svg>
+      <span>Continue with Google</span>
+    </a>
+
+    <div class="divider">or</div>
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-submit">Arm &amp; Sign In</button>
+    </form>
+  </div>
+</body>
+</html>
